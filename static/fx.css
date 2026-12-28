@@ -1,0 +1,47 @@
+/* PromptBridge visual effects. Uses only the colour tokens in index.html. */
+#fxbar{position:fixed;top:0;left:0;height:5px;width:100%;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,var(--yellow),var(--coral),var(--mint));z-index:50}
+.hero h1{perspective:700px}
+.hero h1,.hero-copy,.topline{animation:fx-flip .8s cubic-bezier(.2,.8,.2,1) backwards}
+.hero h1{animation-delay:.12s}.hero-copy{animation-delay:.28s}
+@keyframes fx-flip{from{opacity:0;transform:translateY(34px) rotateX(-55deg)}}
+.hero h1 span{display:inline-block;text-shadow:1px 1px 0 var(--ink),2px 2px 0 var(--ink),3px 3px 0 var(--ink),4px 4px 0 var(--ink),5px 5px 0 var(--ink),6px 6px 0 var(--ink),7px 7px 0 var(--ink),12px 14px 18px #0006}
+.hero:after{animation:fx-rise 1s .3s cubic-bezier(.2,1.4,.4,1) backwards;translate:var(--mx,0) var(--my,0)}
+@keyframes fx-rise{from{transform:translateY(240px)}}
+.chip{animation:fx-float 3.6s ease-in-out infinite}.chip:nth-child(2){animation-delay:-1.2s}.chip:nth-child(3){animation-delay:-2.4s}
+@keyframes fx-float{50%{translate:0 -6px}}
+.fx-reveal{opacity:0;translate:0 36px}.fx-reveal,.fx-in{transition:opacity .6s,translate .6s cubic-bezier(.2,.8,.2,1),transform .18s,box-shadow .18s}
+.fx-reveal.fx-in{opacity:1;translate:0 0}
+.flowcard{transform-style:preserve-3d}.flowcard:hover{box-shadow:10px 12px 0 var(--ink)}
+.card{transition:box-shadow .25s,translate .25s;animation:fx-card .5s cubic-bezier(.2,.8,.2,1) backwards}
+.card:hover,.card:focus-within{translate:-2px -2px;box-shadow:9px 9px 0 var(--ink)}
+@keyframes fx-card{from{opacity:0;transform:perspective(900px) rotateX(-9deg) translateY(22px)}}
+.btn{position:relative;overflow:hidden;transition:translate .12s,box-shadow .12s}
+.btn:hover{translate:-2px -3px;box-shadow:6px 7px 0 var(--ink)}.btn:active{translate:3px 3px;box-shadow:0 0 0 var(--ink)}
+.btn:after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-60%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#fff8,transparent);transition:left .5s}.btn:hover:after{left:130%}
+textarea,input,select{transition:box-shadow .2s,background .2s}
+textarea:focus,input[type=text]:focus,input[type=password]:focus,select:focus{box-shadow:4px 4px 0 var(--blue);background:#fff}
+.quality-fill{animation:fx-fill 1.2s cubic-bezier(.2,.8,.2,1)}@keyframes fx-fill{from{width:0}}
+.quality-head>strong{cursor:pointer;text-decoration:underline dotted}
+
+#odo{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);background:var(--blue);color:#fff;padding:22px;width:min(560px,94vw);max-height:92vh;text-align:center}
+#odo[open]{animation:fx-pop .65s cubic-bezier(.2,1.2,.3,1)}
+#odo::backdrop{background:#17171bcc;backdrop-filter:blur(5px)}
+@keyframes fx-pop{from{opacity:0;transform:perspective(900px) rotateX(70deg) scale(.6)}}
+#odo h2{margin:0 0 12px;text-transform:uppercase}
+.cluster{display:grid;grid-template-columns:1fr 2.2fr 1fr;align-items:center;gap:10px;background:var(--ink);border-radius:180px 180px 26px 26px;padding:24px 16px 16px;box-shadow:inset 0 0 0 5px var(--yellow),inset 0 14px 30px #000}
+.cluster svg{width:100%;display:block}
+.mini{aspect-ratio:1;border-radius:50%;border:3px solid var(--mint);display:grid;place-content:center;font:900 24px ui-monospace,monospace;box-shadow:inset 0 6px 14px #000}
+.mini small{font:700 9px ui-monospace,monospace;color:var(--yellow)}.mini+svg+.mini{border-color:var(--coral)}
+.needle{transform-origin:100px 100px;transform:rotate(-120deg);transition:transform 2s cubic-bezier(.3,1.35,.5,1)}
+.drums{display:flex;justify-content:center;gap:5px;margin:14px 0}
+.drum{width:46px;height:60px;overflow:hidden;background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:inset 0 14px 14px -6px #000a,inset 0 -14px 14px -6px #000a}
+.drum div{transition:transform 2s cubic-bezier(.2,.8,.2,1)}
+.drum span{display:block;height:60px;font:900 40px/60px ui-monospace,monospace}
+#odo p{margin:8px 0 14px}#odo button{margin:0 5px}
+@media(max-width:520px){.cluster{grid-template-columns:1fr 1fr;border-radius:24px}.cluster>svg{grid-column:1/-1;grid-row:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media print{#fxbar,#odo{display:none!important}}
+
+.btn.pulse-ready{animation:ready-nudge 2.4s ease-in-out infinite}
+@keyframes ready-nudge{50%{box-shadow:0 0 0 5px #ff573b2b,0 5px 0 var(--ink),0 11px 18px #17171b45}}
+@media(prefers-reduced-motion:reduce){.btn.pulse-ready{animation:none}}
